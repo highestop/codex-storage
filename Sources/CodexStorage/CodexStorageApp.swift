@@ -153,8 +153,9 @@ final class StorageModel: ObservableObject {
         let env = ProcessInfo.processInfo.environment
         let layout = StorageCore.Layout(
             home: home,
-            codexHome: env["CODEX_HOME"].map { URL(fileURLWithPath: $0) },
-            worktreeRoot: env["CODEX_STORAGE_WORKTREE_ROOT"].map { URL(fileURLWithPath: $0) }
+            codexHome: StorageCore.Layout.optionalPath(env["CODEX_HOME"], home: home),
+            worktreeRoot: StorageCore.Layout.optionalPath(env["CODEX_STORAGE_WORKTREE_ROOT"], home: home),
+            projectsRoot: StorageCore.Layout.optionalPath(env["CODEX_STORAGE_PROJECTS_ROOT"], home: home)
         )
         engine = StorageEngine(layout: layout, backend: LocalBackend(layout: layout))
     }
