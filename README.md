@@ -19,12 +19,26 @@
 > [!NOTE]
 > **No signed download yet.** Binary releases are on hold until builds are signed with an Apple Developer ID and notarized. Until then, [build and install it locally](#get-started).
 
+<p align="center">
+  <a href="docs/images/storage-overview.png"><img src="docs/images/storage-overview.png" width="48%" alt="Codex Storage overview panel showing total allocated storage, category breakdown bar, manageable workspaces and sessions, and read-only caches using synthetic data"></a>
+  <a href="docs/images/storage-expanded.png"><img src="docs/images/storage-expanded.png" width="48%" alt="Codex Storage panel with Chat Workspaces and Archived Session Records expanded to show dated folders, Archived badges, rollout files, and per-item Remove actions using synthetic data"></a>
+</p>
+
 ## How it works
 
 - **See the full breakdown at a glance**: Open the menu bar icon to inspect the **All Storage** total, a proportional category bar, and grouped cards for workspaces, sessions, and read-only caches. Hover any item for its full path, click the folder icon to reveal it in Finder, or right-click to copy its path.
 - **Clean safely with native Trash**: Hover **Remove** or **Remove All** to preview its exact scope, then click and confirm. Every cleanup moves files or folders to macOS Trash — never permanent deletion — so Finder’s **Put Back** remains the recovery path. Category root folders stay intact.
 - **Zero background overhead**: Idle operation is purely event-driven. Only the first panel opening scans automatically; later scans are manual (`⌘R`). There are no background timers, file watchers, network refreshes, or resident helpers.
 - **Native macOS design**: Built with SwiftUI and AppKit for macOS Liquid Glass (with native fallbacks on macOS 14–25), supporting Light and Dark appearances and Reduce Motion.
+
+### Shortcuts and quick actions
+
+| Control | Action |
+| --- | --- |
+| `⌘R` | Re-scan local Codex storage |
+| `⌘Q` | Quit Codex Storage (blocked while cleanup is running) |
+| Folder icon (click / right-click) | Open folder or reveal file in Finder · **Copy Path** |
+| Hover **Remove** / **Remove All** | Preview exact Trash scope before confirming |
 
 ## What it inspects
 
