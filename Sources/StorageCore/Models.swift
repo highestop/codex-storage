@@ -36,21 +36,32 @@ public struct Layout: Sendable {
     public var home: URL
     public var codexHome: URL
     public var worktreeRoot: URL
+    public var projects: URL?
     public var chatRoot: URL { home.appendingPathComponent("Documents/Codex") }
-    public var projects: URL { home.appendingPathComponent("Workspace") }
     public var support: URL { home.appendingPathComponent("Library/Application Support/Codex") }
     public var systemCache: URL { home.appendingPathComponent("Library/Caches/Codex") }
     public var systemCacheBundle: URL { home.appendingPathComponent("Library/Caches/com.openai.codex") }
     public var activeSessions: URL { codexHome.appendingPathComponent("sessions") }
     public var archivedSessions: URL { codexHome.appendingPathComponent("archived_sessions") }
-    public init(home: URL, codexHome: URL? = nil, worktreeRoot: URL? = nil) {
+    public static func optionalPath(_ raw: String?, home: URL) -> URL? {
+        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else { return nil }
+        if trimmed == "~" { return home.standardizedFileURL }
+        if trimmed.hasPrefix("~/") { return home.appendingPathComponent(String(trimmed.dropFirst(2))).standardizedFileURL }
+        return URL(fileURLWithPath: trimmed).standardizedFileURL
+    }
+    public init(home: URL, codexHome: URL? = nil, worktreeRoot: URL? = nil, projectsRoot: URL? = nil) {
         self.home = home.standardizedFileURL
-        self.codexHome = codexHome ?? home.appendingPathComponent(".codex")
-        self.worktreeRoot = worktreeRoot ?? self.codexHome.appendingPathComponent("worktrees")
+        self.codexHome = (codexHome ?? home.appendingPathComponent(".codex")).standardizedFileURL
+        self.worktreeRoot = (worktreeRoot ?? self.codexHome.appendingPathComponent("worktrees")).standardizedFileURL
+        self.projects = projectsRoot?.standardizedFileURL
     }
     public var roots: [(String, URL)] {
-        [("Chat Workspaces", chatRoot), ("Local Projects", projects), ("Worktrees", worktreeRoot),
-         ("Active Session Records", activeSessions), ("Archived Session Records", archivedSessions)]
+        var items: [(String, URL)] = [("Chat Workspaces", chatRoot)]
+        if let projects { items.append(("Local Projects", projects)) }
+        items.append(contentsOf: [("Worktrees", worktreeRoot),
+                                  ("Active Session Records", activeSessions),
+                                  ("Archived Session Records", archivedSessions)])
+        return items
     }
     public func display(_ path: String) -> String {
         path == home.path ? "~" : (path.hasPrefix(home.path + "/") ? "~" + path.dropFirst(home.path.count) : path)

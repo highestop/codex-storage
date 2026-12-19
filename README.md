@@ -17,7 +17,7 @@ Open the status icon to see the All Storage total and inspect the categories bel
 | Path | Measurement / display | Action |
 | --- | --- | --- |
 | `~/Documents/Codex/` | Two detail levels show dates and chats. Sizes include `work/`, `outputs/` and other siblings. | Remove All moves the root’s date folders or the selected date folder. Remove moves one chat workspace. |
-| `~/Workspace/` | Leaf project rows include all contents, including source, Git data, dependencies and build output. | Remove All moves the root’s project folders. Remove moves one project. |
+| `<ProjectsRoot>/` *(optional; disabled by default unless `CODEX_STORAGE_PROJECTS_ROOT` is set)* | Leaf project rows include all contents, including source, Git data, dependencies and build output. | Remove All moves the root’s project folders. Remove moves one project. |
 | `<WorktreeRoot>/` | Immediate bucket rows include all nested checkouts. | Remove All moves the root’s buckets. Remove moves one bucket. |
 | `<CodexHome>/sessions/` | Year, month and day rows expand down to rollout files and folders. Sizes use file metadata. | Remove All moves the root’s subfolders or the selected year, month or day folder. Remove moves one rollout. |
 | `<CodexHome>/archived_sessions/` | Immediate rollout files and folders. Sizes use file metadata. | Remove All moves the root’s subfolders and `rollout-*.jsonl` / `rollout-*.jsonl.zst` files. Remove moves one rollout. |
@@ -42,7 +42,7 @@ An optional matching version-5 aggregate at `~/Library/Application Support/Codex
 
 Tags use the first compatible CLI: `CODEX_STORAGE_CLI`, the bundled ChatGPT CLI, `/Applications/Codex.app/Contents/Resources/codex`, `/opt/homebrew/bin/codex`, then `/usr/local/bin/codex`. Only paginated `thread/list` metadata is loaded, without per-thread expansion or deletion APIs. Missing metadata does not block directory removal. Starting the CLI may perform its normal state/log maintenance.
 
-Launch overrides: `CODEX_HOME` selects Codex data; `CODEX_STORAGE_WORKTREE_ROOT` selects worktrees; `CODEX_STORAGE_CLI` supplies an absolute executable. Finder may not inherit shell variables.
+Launch overrides: `CODEX_HOME` selects Codex data; `CODEX_STORAGE_WORKTREE_ROOT` selects worktrees; `CODEX_STORAGE_PROJECTS_ROOT` optionally enables and selects a Local Projects root (unset/empty by default so unrelated personal repositories are never scanned or offered for cleanup); `CODEX_STORAGE_CLI` supplies an absolute executable. Finder may not inherit shell variables.
 
 ## Build and verify locally
 

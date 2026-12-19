@@ -117,9 +117,10 @@ struct CategoryVisual: Sendable {
 
     static func resolve(for row: DiskRow, layout: StorageCore.Layout) -> CategoryVisual {
         let path = URL(fileURLWithPath: row.path).standardizedFileURL.path
-        switch path {
-        case layout.projects.standardizedFileURL.path:
+        if let projects = layout.projects, path == projects.standardizedFileURL.path {
             return CategoryVisual(symbol: "folder.fill", color: .blue, shortLabel: "Projects")
+        }
+        switch path {
         case layout.chatRoot.standardizedFileURL.path:
             return CategoryVisual(symbol: "bubble.left.and.bubble.right.fill", color: .indigo, shortLabel: "Chats")
         case layout.worktreeRoot.standardizedFileURL.path:

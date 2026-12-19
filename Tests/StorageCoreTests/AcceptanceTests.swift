@@ -44,18 +44,19 @@ private final class FixtureTrash: TrashMoving {
   }
 }
 private final class Context {
-  let home: URL, layout: Layout, cwd: URL, work: URL, output: URL, project: URL
+  let home: URL, layout: Layout, cwd: URL, work: URL, output: URL, projectsRoot: URL, project: URL
   let fixture: Fixture, backend: Backend, trash: FixtureTrash
   var engine: StorageEngine { StorageEngine(layout: layout, backend: backend, trash: trash) }
   init(_ fixture: Fixture) throws {
     self.fixture = fixture
     home = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
       .deletingLastPathComponent().appendingPathComponent("work/test-runs/" + UUID().uuidString)
-    layout = Layout(home: home)
+    projectsRoot = home.appendingPathComponent("Workspace").standardizedFileURL
+    layout = Layout(home: home, projectsRoot: projectsRoot)
     cwd = layout.chatRoot.appendingPathComponent("2026-11-24/fixture-chat")
     work = cwd.appendingPathComponent("work")
     output = cwd.appendingPathComponent("outputs/deliverable.txt")
-    project = layout.projects.appendingPathComponent("fixture-project")
+    project = projectsRoot.appendingPathComponent("fixture-project")
     trash = FixtureTrash(home.appendingPathComponent("private-fixture-trash"))
     backend = Backend(
       SessionInventory(sessions: [
@@ -165,13 +166,13 @@ final class AcceptanceTests {
     try "".write(
       to: bucket.appendingPathComponent(fixture.input(id, "marker") as! String), atomically: true,
       encoding: .utf8)
-    let project = c.layout.projects.appendingPathComponent(fixture.input(id, "project") as! String)
+    let project = c.projectsRoot.appendingPathComponent(fixture.input(id, "project") as! String)
     try FileManager.default.createDirectory(
       at: project.appendingPathComponent("nested"), withIntermediateDirectories: true)
     try (fixture.input(id, "projectContent") as! String).write(
       to: project.appendingPathComponent("nested/source.txt"), atomically: true, encoding: .utf8)
     try c.write(".codex/sessions/fixture.jsonl", fixture.shared["sourceContent"]!)
-    let linkedProject = c.layout.projects.appendingPathComponent("linked-project")
+    let linkedProject = c.projectsRoot.appendingPathComponent("linked-project")
     try FileManager.default.createSymbolicLink(at: linkedProject, withDestinationURL: project)
     let scan = c.engine.scan()
     let row = try unwrap(scan.rows.first { $0.path == c.layout.worktreeRoot.path }?.detail.first)
@@ -182,7 +183,7 @@ final class AcceptanceTests {
     expectEqual(row.measurement.files, fixture.expected(id, "bucketFiles") as! Int)
     expectEqual(row.measurement.capacityLabel, fixture.expected(id, "bucketLabel") as! String)
     expectEqual(row.canOpenInFinder, bool(id, "directoryFinder"))
-    let projectRow = try unwrap(scan.rows.first { $0.path == c.layout.projects.path }?.detail.first)
+    let projectRow = try unwrap(scan.rows.first { $0.path == c.projectsRoot.path }?.detail.first)
     expectEqual(projectRow.title, fixture.input(id, "project") as! String)
     expectEqual(projectRow.detail.count, fixture.expected(id, "projectChildren") as! Int)
     expectEqual(
@@ -582,7 +583,7 @@ final class AcceptanceTests {
     let c = try Context(fixture)
     try c.write("Workspace/fixture-project/file", fixture.input(id, "projectContent") as! String)
     let overlap = c.home.appendingPathComponent(fixture.input(id, "overlappingRoot") as! String)
-    let layout = Layout(home: c.home, worktreeRoot: overlap)
+    let layout = Layout(home: c.home, worktreeRoot: overlap, projectsRoot: c.projectsRoot)
     let engine = StorageEngine(layout: layout, backend: c.backend, trash: c.trash)
     var scan = engine.scan()
     let target = c.home.appendingPathComponent(fixture.input(id, "target") as! String)
@@ -688,7 +689,7 @@ final class AcceptanceTests {
     let first = try c.write("Workspace/first/file", "first").deletingLastPathComponent()
     let second = try c.write("Workspace/second/file", "second").deletingLastPathComponent()
     var scan = c.engine.scan()
-    let root = try unwrap(scan.rows.first { $0.path == c.layout.projects.path })
+    let root = try unwrap(scan.rows.first { $0.path == c.projectsRoot.path })
     let plan = try unwrap(scan.cleanupPlan(for: root))
     c.trash.rejectedPath = second
     let outcomes = c.engine.execute(plan)
@@ -702,7 +703,7 @@ final class AcceptanceTests {
     expectEqual(retry.targets.map(\.path), [second.path])
     c.trash.rejectedPath = nil
     expectEqual(c.engine.execute(retry).map(\.status), ["Success"])
-    expectTrue(Files.measure(c.layout.projects).isDirectory)
+    expectTrue(Files.measure(c.projectsRoot).isDirectory)
   }
   func test_SCAN_001() throws {
     let id = "SCAN_001"
@@ -714,7 +715,7 @@ final class AcceptanceTests {
     var partialActions = false
     let final = c.engine.scan { event in
       guard event.scanning,
-        let projects = event.rows.first(where: { $0.path == c.layout.projects.path })
+        let projects = event.rows.first(where: { $0.path == c.projectsRoot.path })
       else { return }
       let completed = projects.detail.filter { !$0.measurement.scanning }
       if projects.measurement.scanning && completed.count == 1 && c.backend.calls == 0 {
@@ -728,7 +729,7 @@ final class AcceptanceTests {
     expectEqual(partialActions, bool(id, "partialActions"))
     expectEqual(final.scanning, bool(id, "finalScanning"))
     expectEqual(
-      final.rows.first { $0.path == c.layout.projects.path }?.detail.count,
+      final.rows.first { $0.path == c.projectsRoot.path }?.detail.count,
       (fixture.expected(id, "projectCount") as! Int))
     expectEqual(c.backend.calls, 1)
   }
@@ -740,7 +741,7 @@ final class AcceptanceTests {
       try c.write("Workspace/" + name + "/file", fixture.input(id, "content") as! String)
     }
     let final = c.engine.scan(cancellation: token) { event in
-      if let projects = event.rows.first(where: { $0.path == c.layout.projects.path }),
+      if let projects = event.rows.first(where: { $0.path == c.projectsRoot.path }),
         projects.measurement.scanning,
         projects.detail.contains(where: { !$0.measurement.scanning })
       {
@@ -756,9 +757,33 @@ final class AcceptanceTests {
       expectFalse(row.measurement.scanning)
     }
     expectTrue(
-      final.rows.first { $0.path == c.layout.projects.path }?.detail.contains {
+      final.rows.first { $0.path == c.projectsRoot.path }?.detail.contains {
         !$0.measurement.scanning
       } == true)
+  }
+  func test_PROJECTS_001() throws {
+    let c = try Context(fixture)
+    let untouched = try c.write("Workspace/personal-repo/secret.txt", "do not scan by default")
+    let defaultLayout = Layout(home: c.home)
+    expectTrue(defaultLayout.projects == nil)
+    expectFalse(defaultLayout.roots.contains { $0.0 == "Local Projects" })
+    let defaultEngine = StorageEngine(layout: defaultLayout, backend: c.backend, trash: c.trash)
+    let defaultScan = defaultEngine.scan()
+    expectFalse(allRows(defaultScan.rows).contains { $0.path == c.projectsRoot.path || $0.title == "Local Projects" })
+    expectTrue(Files.measure(untouched).exists)
+
+    expectTrue(Layout.optionalPath(nil, home: c.home) == nil)
+    expectTrue(Layout.optionalPath("   ", home: c.home) == nil)
+    expectEqual(Layout.optionalPath("~/CustomProjects", home: c.home)?.path,
+                c.home.appendingPathComponent("CustomProjects").standardizedFileURL.path)
+
+    let customRoot = try c.write("CustomProjects/demo/file.txt", "opt-in").deletingLastPathComponent().deletingLastPathComponent()
+    let optInLayout = Layout(home: c.home, projectsRoot: Layout.optionalPath("~/CustomProjects", home: c.home))
+    let optInEngine = StorageEngine(layout: optInLayout, backend: c.backend, trash: c.trash)
+    let optInScan = optInEngine.scan()
+    let row = try unwrap(optInScan.rows.first { $0.path == customRoot.path })
+    expectEqual(row.title, "Local Projects")
+    expectEqual(row.detail.map(\.title), ["demo"])
   }
   func test_PERF_001() throws {
     let id = "PERF_001"
@@ -815,7 +840,7 @@ final class AcceptanceTests {
   func test_PERF_002() throws {
     let id = "PERF_002"
     let c = try Context(fixture)
-    let root = c.layout.projects
+    let root = c.projectsRoot
     let projects = fixture.input(id, "projects") as! Int
     let depth = fixture.input(id, "depth") as! Int
     let files = fixture.input(id, "filesPerDirectory") as! Int
@@ -1035,6 +1060,7 @@ struct AcceptanceRunner {
       ("PERF_002", suite.test_PERF_002),
       ("CODEX_004", suite.test_CODEX_004),
       ("CODEX_005", suite.test_CODEX_005),
+      ("PROJECTS_001", suite.test_PROJECTS_001),
     ]
     let selector = CommandLine.arguments.dropFirst().first
     let selected = cases.filter { selector == nil || $0.0 == selector }
