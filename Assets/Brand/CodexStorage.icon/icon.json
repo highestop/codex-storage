@@ -1,0 +1,102 @@
+{
+  "features": [
+    "refractivity",
+    "specular-location"
+  ],
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:1.00000,1.00000,1.00000,1.00000",
+          "srgb:0.93333,0.94118,0.97255,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.25,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.75,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.12549,0.14510,0.21176,1.00000",
+          "srgb:0.07843,0.09804,0.14510,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.25,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.75,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "tinted",
+      "value": {
+        "automatic-gradient": "gray:0.72000,1.00000"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Glass Symbol",
+      "lighting": "individual",
+      "blur-material": 0.12,
+      "refractivity": {
+        "enabled": true,
+        "depth": 0.15,
+        "strength": 0.25
+      },
+      "specular": "inside",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.22
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.25
+      },
+      "layers": [
+        {
+          "name": "CodexStorage",
+          "image-name": "foreground.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "gray:0.96000,1.00000"
+              }
+            }
+          ],
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

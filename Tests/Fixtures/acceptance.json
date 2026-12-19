@@ -1,0 +1,320 @@
+{
+  "shared": {
+    "workContent": "temporary build data\n",
+    "outputContent": "keep this deliverable\n",
+    "sourceContent": "preserved source\n",
+    "cacheContent": "regenerable cached data\n"
+  },
+  "STORAGE_001": {
+    "expected": {
+      "logicalBytes": 22
+    }
+  },
+  "STORAGE_002": {
+    "expected": {
+      "canClean": false
+    }
+  },
+  "CACHE_001": {
+    "expected": {
+      "cacheExists": true,
+      "children": 2
+    }
+  },
+  "CACHE_002": {
+    "expected": {
+      "cacheTargets": 1,
+      "actionable": false
+    }
+  },
+  "CACHE_003": {
+    "expected": {
+      "cacheTargets": 0
+    }
+  },
+  "CODEX_001": {
+    "expected": {
+      "complete": true,
+      "calls": 4
+    }
+  },
+  "CACHE_004": {
+    "expected": {
+      "cacheExists": true,
+      "cacheTargets": 1
+    }
+  },
+  "STORAGE_003": {
+    "expected": {
+      "total": 8
+    }
+  },
+  "STORAGE_004": {
+    "expected": {
+      "accepted": false
+    }
+  },
+  "CACHE_005": {
+    "expected": {
+      "cacheTargets": 0
+    }
+  },
+  "LANGUAGE_002": {
+    "expected": {
+      "zero": "0 B",
+      "kib": "1.5 KiB",
+      "mib": "1 MiB",
+      "month": "Nov"
+    }
+  },
+  "STORAGE_005": {
+    "input": {
+      "cacheContent": "cache\n",
+      "hashName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json",
+      "privateContent": "private state\n"
+    },
+    "expected": {
+      "cacheRoots": [
+        "Codex Caches",
+        "System Cache",
+        "Application Data",
+        "System Cache Bundle"
+      ],
+      "selectedCacheLogical": 12,
+      "folderRoots": [
+        "Chat Workspaces",
+        "Local Projects",
+        "Worktrees",
+        "Active Session Records",
+        "Archived Session Records"
+      ]
+    }
+  },
+  "CACHE_006": {
+    "input": {
+      "protectedContent": "keep application data\n",
+      "hashName": "cccccccccccccccccccccccccccccccccccccccc.json"
+    },
+    "expected": {
+      "targets": 1,
+      "protectedPreserved": true,
+      "supportedExists": true
+    }
+  },
+  "CACHE_007": {
+    "input": {
+      "cacheDirectories": [
+        "codex_app_directory",
+        "codex_apps_server_info",
+        "codex_apps_tools"
+      ],
+      "hashName": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.json",
+      "cacheContent": "cached metadata\n",
+      "protectedContent": "keep persistent data\n"
+    },
+    "expected": {
+      "targets": 4,
+      "protectedPreserved": true
+    }
+  },
+  "STORAGE_006": {
+    "input": {
+      "bucket": "fixture-bucket",
+      "marker": ".codex-worktree-name",
+      "project": "归档会话样本",
+      "projectContent": "nested project data\n"
+    },
+    "expected": {
+      "bucketAllocated": 0,
+      "bucketLogical": 0,
+      "bucketFiles": 1,
+      "bucketLabel": "0 B",
+      "projectChildren": 0,
+      "directoryFinder": true,
+      "fileFinder": true,
+      "partialLabel": "Partial"
+    }
+  },
+  "TRASH_001": {
+    "input": {
+      "source": "source data\n",
+      "output": "retained in Trash\n"
+    },
+    "expected": {
+      "sourceExists": false,
+      "trashedIntact": true,
+      "removedBytes": 0
+    }
+  },
+  "TRASH_002": {
+    "expected": {
+      "trashCalls": 0
+    }
+  },
+  "TRASH_003": {
+    "expected": {
+      "rowKinds": [
+        "remove"
+      ]
+    }
+  },
+  "TAG_001": {
+    "expected": {
+      "archivedCount": 1,
+      "activeCount": 1,
+      "otherArchivedCount": 0
+    }
+  },
+  "CLEAN_001": {
+    "expected": {
+      "directoryPreserved": true,
+      "modelExists": true
+    }
+  },
+  "SCAN_001": {
+    "input": {
+      "projects": [
+        "first-project",
+        "second-project"
+      ],
+      "content": "scan fixture\n"
+    },
+    "expected": {
+      "projectCount": 2,
+      "partialBeforeTags": true,
+      "partialActions": false,
+      "finalScanning": false
+    }
+  },
+  "SCAN_002": {
+    "input": {
+      "projects": [
+        "first-project",
+        "second-project"
+      ],
+      "content": "cancel fixture\n"
+    },
+    "expected": {
+      "cancelled": true,
+      "backendCalls": 0,
+      "actions": false
+    }
+  },
+  "PERF_001": {
+    "input": {
+      "projects": 8,
+      "depth": 12,
+      "filesPerDirectory": 16,
+      "content": "12345678"
+    },
+    "expected": {
+      "logical": 12288,
+      "entries": 1643,
+      "projectRows": 8,
+      "projectChildren": 0
+    }
+  },
+  "CODEX_004": {
+    "expected": {
+      "calls": 1
+    }
+  },
+  "PERF_002": {
+    "input": {
+      "projects": 6,
+      "depth": 12,
+      "filesPerDirectory": 128,
+      "content": "12345678",
+      "sparseBytes": 1048576
+    },
+    "expected": {
+      "minOverlap": 2,
+      "maxOverlap": 4,
+      "projectRows": 6,
+      "projectChildren": 0
+    }
+  },
+  "TRASH_004": {
+    "input": {
+      "target": "Documents/Codex/2026-11-24",
+      "sibling": "Documents/Codex/2026-11-24-keep/chat",
+      "remainingContent": "keep\n",
+      "unscannedContent": "later\n"
+    },
+    "expected": {
+      "remainingLogical": 5,
+      "remainingFiles": 1,
+      "backendCalls": 1,
+      "targetVisible": false,
+      "siblingVisible": true
+    }
+  },
+  "TRASH_005": {
+    "input": {
+      "content": "keep on failure\n",
+      "rejectTrash": true
+    },
+    "expected": {
+      "status": "Skipped / Incomplete",
+      "trashCalls": 1,
+      "backendCalls": 1,
+      "targetVisible": true
+    }
+  },
+  "TRASH_006": {
+    "input": {
+      "target": "Documents/Codex",
+      "overlappingRoot": "Documents/Codex/2026-11-24/fixture-chat",
+      "projectContent": "keep\n"
+    },
+    "expected": {
+      "remainingLogical": 5,
+      "backendCalls": 1,
+      "rootVisible": true,
+      "projectVisible": true
+    }
+  },
+  "DISTRIBUTION_001": {
+    "expected": {
+      "bundleID": "com.highestop.codex-storage",
+      "locale": "en"
+    }
+  },
+  "DISTRIBUTION_002": {
+    "expected": {
+      "appName": "Codex Storage.app"
+    }
+  },
+  "DISTRIBUTION_003": {
+    "expected": {
+      "blocked": true
+    }
+  },
+  "DISTRIBUTION_004": {
+    "expected": {
+      "applicationsLink": "/Applications",
+      "checksums": "SHA256SUMS.txt"
+    }
+  },
+  "DISTRIBUTION_005": {
+    "expected": {
+      "tamperDetected": true
+    }
+  },
+  "DISTRIBUTION_006": {
+    "expected": {
+      "destinationBundles": 1,
+      "spotlightResults": [],
+      "artifactsDirectory": "artifacts.noindex"
+    }
+  },
+  "DISTRIBUTION_007": {},
+  "DISTRIBUTION_008": {
+    "expected": {
+      "legacyName": "Codex Storage Cleaner.app",
+      "appName": "Codex Storage.app",
+      "bundleID": "com.highestop.codex-storage",
+      "runningBlocked": true
+    }
+  }
+}

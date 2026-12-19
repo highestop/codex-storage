@@ -1,0 +1,36 @@
+{
+  "name": "CodexStorage",
+  "source_url": "https://github.com/highestop/codex-storage/blob/main/Assets/Brand/Source/input.svg",
+  "source_sha256": "ce931fdeecf9d8a3664e19bb97f6ea526a723e665a908fa7977f74dc183dec5a",
+  "specification_baseline": "2026-11-25",
+  "native_validation": {
+    "opened": "not_run",
+    "preview": "not_run",
+    "xcode_build": "not_run"
+  },
+  "static_rendering": "Vector-derived fallback, not a native Liquid Glass preview",
+  "design": {
+    "concept": "Storage Check Cloud",
+    "background": [
+      "#FFFFFF",
+      "#EEF0F8"
+    ],
+    "dark_background": [
+      "#202536",
+      "#141925"
+    ],
+    "symbol_fraction": 0.85,
+    "template_fraction": 0.94,
+    "template_source": "Source/drive-check.svg",
+    "static_elevation": "subtle vector-rendered shadow"
+  },
+  "upstream": {
+    "repository": "lucide-icons/lucide",
+    "commit": "164efbaf879fb29f55d88047efd49fc7725f53ab",
+    "icons": [
+      "hard-drive",
+      "circle-check"
+    ],
+    "license": "ISC with retained MIT notices"
+  }
+}
