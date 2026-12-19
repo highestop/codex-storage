@@ -20,8 +20,7 @@
 > **No signed download yet.** Binary releases are on hold until builds are signed with an Apple Developer ID and notarized. Until then, [build and install it locally](#get-started).
 
 <p align="center">
-  <a href="docs/images/storage-overview.png"><img src="docs/images/storage-overview.png" width="48%" alt="Codex Storage overview panel showing total allocated storage, category breakdown bar, manageable workspaces and sessions, and read-only caches using synthetic data"></a>
-  <a href="docs/images/storage-expanded.png"><img src="docs/images/storage-expanded.png" width="48%" alt="Codex Storage panel with Chat Workspaces and Archived Session Records expanded to show dated folders, Archived badges, rollout files, and per-item Remove actions using synthetic data"></a>
+  <a href="docs/images/storage-overview.png"><img src="docs/images/storage-overview.png" width="540" alt="Codex Storage overview panel showing total allocated storage, category breakdown bar, manageable workspaces and sessions, and read-only caches using synthetic data"></a>
 </p>
 
 ## How it works
@@ -41,6 +40,10 @@
 | Hover **Remove** / **Remove All** | Preview exact Trash scope before confirming |
 
 ## What it inspects
+
+<p align="center">
+  <a href="docs/images/storage-expanded.png"><img src="docs/images/storage-expanded.png" width="540" alt="Codex Storage panel with Chat Workspaces and Archived Session Records expanded to show dated folders, Archived badges, rollout files, and per-item Remove actions using synthetic data"></a>
+</p>
 
 `~` is the current home directory. `<CodexHome>` defaults to `~/.codex`; `<WorktreeRoot>` defaults to `<CodexHome>/worktrees`.
 
